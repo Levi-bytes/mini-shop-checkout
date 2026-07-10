@@ -4,7 +4,6 @@ A full-stack e-commerce checkout flow built with Node.js and Express, featuring
 real payment gateway integration via Razorpay.
 
 **Live demo:** https://mini-shop-checkout.onrender.com
-_(hosted on Render's free tier — may take 30-50s to wake up if idle)_
 
 ## Features
 
@@ -33,23 +32,23 @@ _(hosted on Render's free tier — may take 30-50s to wake up if idle)_
 
 ## Getting Started
 
-\`\`\`bash
+```bash
 git clone https://github.com/Levi-bytes/mini-shop-checkout.git
 cd mini-shop-checkout
 npm install
 cp env.example .env   # add your own Razorpay test API keys
 npm start
-\`\`\`
+```
 
-Visit \`http://localhost:3000\`.
+Visit `http://localhost:3000`.
 
 ## Environment Variables
 
 | Variable | Description |
 |---|---|
-| \`RAZORPAY_KEY_ID\` | Razorpay API key ID (test mode) |
-| \`RAZORPAY_KEY_SECRET\` | Razorpay API key secret |
-| \`PORT\` | Port to run the server on (default 3000) |
+| `RAZORPAY_KEY_ID` | Razorpay API key ID (test mode) |
+| `RAZORPAY_KEY_SECRET` | Razorpay API key secret |
+| `PORT` | Port to run the server on (default 3000) |
 
 ## Possible Improvements
 
