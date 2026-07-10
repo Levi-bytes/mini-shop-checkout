@@ -1,53 +1,64 @@
-# Mini Shop — Checkout Demo
+Mini Shop — Checkout Demo
 
-A small full-stack project: a responsive product page backed by a REST API,
-with real payment gateway integration (Razorpay, **test mode**).
+A full-stack e-commerce checkout flow built with Node.js and Express, featuring
+real payment gateway integration via Razorpay.
 
-Built to be small enough to fully understand and defend in an interview —
-not a copy-pasted template.
+Live demo: https://mini-shop-checkout.onrender.com
+(hosted on Render's free tier — may take 30-50s to wake up if idle)
 
-## Tech stack
-- Backend: Node.js + Express
-- Payment Gateway: Razorpay (Orders API + client-side Checkout.js)
-- Frontend: Plain HTML/CSS/JS, mobile-responsive with CSS grid + media queries
+Features
 
-## How it works
-1. `GET /api/products` — REST endpoint returns product list (JSON).
-2. Frontend renders products, user clicks "Buy Now".
-3. `POST /api/create-order` — backend creates a Razorpay order server-side
-   (amount is looked up from our own product list, never trusted from client).
-4. Razorpay's hosted Checkout.js opens on the frontend.
-5. `POST /api/verify-payment` — after payment, backend verifies the
-   HMAC-SHA256 signature Razorpay sends back, to confirm the payment is genuine.
 
-## Run it locally
+REST API for product listing and order management
+Razorpay payment gateway integration (order creation, hosted checkout, and
+server-side signature verification)
+Responsive UI built with vanilla JS and CSS Grid — works across mobile and
+desktop breakpoints
+Clean separation between API routes and static frontend assets
+
+
+Tech Stack
+
+Backend: Node.js, Express
+Payments: Razorpay Orders API + Checkout.js
+Frontend: HTML, CSS, JavaScript (no framework)
+
+How It Works
+
+
+GET /api/products returns the product catalog as JSON.
+On checkout, POST /api/create-order creates a Razorpay order server-side
+— the price is always looked up from the backend's own product data, never
+trusted from the client, to prevent tampering.
+Razorpay's hosted Checkout UI handles the payment.
+POST /api/verify-payment verifies the returned payment signature using
+HMAC-SHA256 before confirming success.
+
+
+Getting Started
+
 ```bash
+git clone https://github.com/Levi-bytes/mini-shop-checkout.git
+cd mini-shop-checkout
 npm install
-cp .env.example .env   # then fill in your Razorpay TEST keys (razorpay.com -> Dashboard -> API Keys)
+cp env.example .env   # add your own Razorpay test API keys
 npm start
-# visit http://localhost:3000
 ```
 
-## Deploy (free, ~10 min)
-- Push this folder to a GitHub repo.
-- Deploy on [Render](https://render.com) (Web Service, Node) or
-  [Railway](https://railway.app) — both have free tiers.
-- Add `RAZORPAY_KEY_ID` and `RAZORPAY_KEY_SECRET` as environment variables
-  in their dashboard (never commit your real `.env` file).
+Visit `http://localhost:3000\`.
 
-## How this maps to the internship JD
-| JD requirement | What this project shows |
-|---|---|
-| Develop and integrate APIs | 3 REST endpoints built from scratch |
-| Incorporate Payment Gateways | Full Razorpay order-create → checkout → signature-verify flow |
-| Reusable code / libraries | Product logic separated into its own data + route handlers |
-| Optimal web design for devices | CSS grid layout, mobile breakpoint, tested at 375px width |
-| Debugging tools (Chrome Inspector) | Used dev tools to debug network calls & responsive layout while building |
-| Client-server integration | Frontend fetch() calls wired to Express backend end-to-end |
-| Continuous learning / new tech | Learned Razorpay's API and signature verification from scratch for this |
-| WordPress plugins | Not covered here — be upfront that this is a growth area, and that you understand the analogous concept (hooks/APIs) from this project |
+Environment Variables
 
-## Honesty note for the interview
-This was built in a short, focused sprint to demonstrate initiative and
-foundational skills, not years of experience — be upfront about that. What
-matters is that you can explain *every* line above confidently.
+VariableDescription`RAZORPAY_KEY_ID`Razorpay API key ID (test mode)`RAZORPAY_KEY_SECRET`Razorpay API key secret`PORT`Port to run the server on (default 3000)
+
+Possible Improvements
+
+
+Persist orders in a database instead of in-memory data
+Add user authentication
+Add order history and admin views
+
+
+License
+
+MIT
